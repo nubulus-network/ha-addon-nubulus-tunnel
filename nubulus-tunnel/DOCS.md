@@ -24,7 +24,7 @@ you install it on, so no extra step is needed on any of them.
 
 ## Prerequisites
 
-1. A Nubulus Network account — sign up at [app.nubulusnetwork.es](https://app.nubulusnetwork.es).
+1. A Nubulus Network account — sign up at [panel.nubulusnetwork.es](https://panel.nubulusnetwork.es).
 2. A tunnel created from the Nubulus dashboard.
 3. A route configured in the tunnel pointing to `homeassistant:8123` (or
    whichever upstream host/port your HA instance listens on).
