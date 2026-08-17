@@ -11,6 +11,17 @@ establishes an outbound WireGuard tunnel (userspace, no kernel modules needed)
 to the Nubulus gateway. Incoming HTTPS requests for your configured hostname are
 forwarded by the gateway through the tunnel to your Home Assistant instance.
 
+## Supported hardware
+
+| Architecture | Typical hardware |
+|---|---|
+| `aarch64` | Home Assistant Green, Home Assistant Yellow, Raspberry Pi 4/5 (64-bit OS), ODROID-N2+ |
+| `amd64` | Intel NUC, generic x86-64, HA OS in a VM |
+| `armv7` | Raspberry Pi 3, Raspberry Pi 4 running a 32-bit OS |
+
+The add-on image bundles a statically linked agent built for the architecture
+you install it on, so no extra step is needed on any of them.
+
 ## Prerequisites
 
 1. A Nubulus Network account — sign up at [app.nubulusnetwork.es](https://app.nubulusnetwork.es).
@@ -61,6 +72,12 @@ Internet → Nubulus gateway (UDP 51820 / WireGuard)
 **Add-on fails to start**
 - Check the add-on logs for error messages.
 - Ensure the `tunnel_token` field is filled in and starts with `tun_`.
+
+**Log says the bundled tunnel agent does not run on this machine**
+- The installed image was built for a different architecture than your board.
+  Uninstall the add-on, reload the repository (⋮ → **Reload**) and install
+  again so Home Assistant picks the image for your machine. If it persists,
+  open an issue including the architecture printed in that log line.
 
 **Tunnel connects but Home Assistant is not reachable**
 - Verify the route in the Nubulus dashboard points to `homeassistant:8123`.
